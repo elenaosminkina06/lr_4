@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ленкойл - Топливо</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; color: #333; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; transition: 0.2s; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .site-header { background: #2d5a4b; color: #fff; padding: 15px 0; }
+        .header-inner { display: flex; align-items: center; width: 100%; }
+        .nav-left { flex: 1; display: flex; justify-content: flex-start; gap: 125px; font-size: 15px; }
+        .nav-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 20px; font-size: 15px; }
+        .logo-center { flex: 0 0 auto; margin: 0 auto; display: flex; align-items: center; }
+        .logo-center img { height: 28px; }
+        .btn-header { background-color: #A7D5C6; color: #000; padding: 8px 16px; border-radius: 20px; font-weight: 600; border: 2px solid #A7D5C6; }
+        .btn-header:hover { background: transparent; color: #A7D5C6; }
+        .main-link-wrapper { margin-right: 80px; display: flex; align-items: center; }
+        .main-link-wrapper a { color: #fff; font-size: 15px; font-weight: 500; }
+        .main-link-wrapper a:hover { text-decoration: underline; opacity: 0.8; }
+        .fuel-page { padding: 40px 0; }
+        .page-title { text-align: center; font-size: 28px; color: #2d5a4b; margin-bottom: 30px; font-family: Georgia, serif; }
+        .flash-msg { padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: 500; }
+        .flash-success { background: #d4edda; color: #155724; }
+        .flash-error { background: #f8d7da; color: #721c24; }
+        .fuel-desc { background: #E6F0EB; border-radius: 12px; padding: 25px; margin-bottom: 30px; border-left: 5px solid #428662; }
+        .fuel-desc h2 { color: #2d5a4b; margin-bottom: 10px; }
+        .fuel-desc p { color: #4a4a4a; margin-bottom: 8px; }
+        .table-container, .panel { background: #fff; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .panel { border: 2px solid #A7D5C6; }
+        .section-title { font-size: 20px; color: #2d5a4b; margin-bottom: 20px; text-align: center; font-family: Georgia, serif; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        th { background: #E6F0EB; color: #2d5a4b; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; color: #2d5a4b; font-weight: 500; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; }
+        .btn-submit { background: #428662; color: #fff; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-submit:hover { background: #2d5a4b; }
+        .btn-danger { background: #c0392b; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        .role-badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .role-покупатель { background: #E2EFE8; color: #2d5a4b; }
+        .role-администратор { background: #FFE5B4; color: #856404; }
+        .role-директор { background: #FFB6C1; color: #8B0000; }
+        .site-footer { background: #2d5a4b; color: #fff; padding: 30px 0; margin-top: 40px; }
+        .footer-inner { position: relative; display: flex; align-items: center; justify-content: space-between; }
+        .footer-left, .footer-right { flex: 1; }
+        .footer-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; }
+        .footer-center img { height: 28px; }
+        .footer-right { text-align: right; font-size: 13px; opacity: 0.8; }
+        .footer-left p { margin: 5px 0; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <nav class="nav-left">
+                <a href="/fuel">Топливо</a>
+                <a href="/shop">Магазин</a>
+                <a href="/actions">Акции</a>
+            </nav>
+            <div class="logo-center"><img src="/static/логотип.jpg" alt="Ленкойл"></div>
+            <nav class="nav-right">
+                <div class="main-link-wrapper"><a href="/">Главная</a></div>
+                {% if current_user.is_authenticated %}
+                    <a href="/logout" class="btn-header">Выход</a>
+                    <a href="/profile" class="btn-header">Личный кабинет</a>
+                {% else %}
+                    <a href="/" class="btn-header">Вход</a>
+                    <a href="/" class="btn-header">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container fuel-page">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="flash-msg flash-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h1 class="page-title">ВКЛАДКА "ТОПЛИВО"</h1>
+        <div class="fuel-desc">
+            <h2>Топливо «ЭКТО» — современная линейка бензинов от АЗС Ленкойл.</h2>
+            <p>Мы предлагаем четыре вида: ЭКТО–92, ЭКТО–95, ЭКТО–98 и ЭКТО–100.</p>
+            <p>Проходят усиленную очистку и обогащены моющим комплексом присадок.</p>
+        </div>
+
+        <div class="table-container">
+            <h2 class="section-title">Остаток топлива</h2>
+            <table>
+                <thead><tr><th>Марка</th><th>Остаток (л)</th></tr></thead>
+                <tbody>
+                    {% for mark, amount in fuels.items() %}
+                    <tr><td>АИ-{{ mark }}</td><td>{{ amount }} л</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if current_user.is_authenticated and current_user.role in ["администратор", "директор"] %}
+        <div class="panel">
+            <h2 class="section-title">Списание топлива</h2>
+            <form action="/fuel/write-off" method="POST">
+                {{ form.hidden_tag() if form else '' }}
+                <div class="form-group">
+                    <label>Марка:</label>
+                    <select name="fuel_type">
+                        {% for mark in fuels %}<option value="{{ mark }}">АИ-{{ mark }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Количество (л):</label>
+                    <input type="number" name="amount" min="1" required placeholder="Например: 100">
+                </div>
+                <button type="submit" class="btn-submit">Списать топливо</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if current_user.is_authenticated and current_user.role == "директор" %}
+        <div class="panel" style="border-color: #428662;">
+            <h2 class="section-title">Пополнение топлива</h2>
+            <form action="/fuel/refill" method="POST">
+                <div class="form-group">
+                    <label>Марка:</label>
+                    <select name="fuel_type">
+                        {% for mark in fuels %}<option value="{{ mark }}">АИ-{{ mark }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Количество (л):</label>
+                    <input type="number" name="amount" min="1" required placeholder="Например: 1000">
+                </div>
+                <button type="submit" class="btn-submit">Пополнить склад</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2 class="section-title">Управление ролями пользователей</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Пользователь</th>
+                        <th>Текущая роль</th>
+                        <th>Изменить роль (PUT)</th>
+                        <th>Удалить (DELETE)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for uid, u in all_users.items() %}
+                    <tr>
+                        <td>{{ u.name }} {{ u.surname }} ({{ u.login }})</td>
+                        <td><span class="role-badge role-{{ u.role }}">{{ u.role }}</span></td>
+                        <td>
+                            <form action="/admin/change-role" method="POST" style="display: flex; gap: 5px;">
+                                <input type="hidden" name="user_id" value="{{ uid }}">
+                                <select name="new_role">
+                                    <option value="покупатель" {% if u.role=='покупатель' %}selected{% endif %}>Покупатель</option>
+                                    <option value="администратор" {% if u.role=='администратор' %}selected{% endif %}>Администратор</option>
+                                    <option value="директор" {% if u.role=='директор' %}selected{% endif %}>Директор</option>
+                                </select>
+                                <button type="submit" class="btn-submit" style="padding: 5px 10px;">OK</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="/admin/delete-user" method="POST" onsubmit="return confirm('Удалить пользователя?');">
+                                <input type="hidden" name="user_id" value="{{ uid }}">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit" class="btn-danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left"><p>Контактная информация</p><p>+7 902 111 11 11 – горячая линия</p></div>
+            <div class="footer-center"><img src="/static/логотип.jpg" alt="Ленкойл"></div>
+            <div class="footer-right">Ленкойл, 2026</div>
+        </div>
+    </footer>
+</body>
+</html>

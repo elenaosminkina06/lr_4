@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ленкойл - Главная</title>
+    <style>
+        /* ==================== БАЗА + ШАПКА ==================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; color: #333; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; transition: 0.2s; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .site-header { background: #2d5a4b; color: #fff; padding: 15px 0; }
+        .header-inner { display: flex; align-items: center; width: 100%; }
+        .nav-left { flex: 1; display: flex; justify-content: flex-start; gap: 125px; font-size: 15px; }
+        .nav-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 25px; font-size: 15px; }
+        .logo-center { flex: 0 0 auto; margin: 0 auto; display: flex; align-items: center; }
+        .logo-center img { height: 28px; }
+        .nav-left a:hover, .nav-right a:hover { opacity: 0.8; text-decoration: underline; }
+
+        /* Кнопки в шапке */
+        .btn-header {
+            background-color: #A7D5C6; color: #000 !important; padding: 8px 16px;
+            border-radius: 20px; font-weight: 600; border: 2px solid #A7D5C6;
+            white-space: nowrap; font-size: 14px; cursor: pointer; display: inline-block;
+        }
+        .btn-header:hover { background-color: transparent; color: #A7D5C6 !important; border-color: #A7D5C6; }
+
+        .main-link-wrapper { margin-right: 80px; display: flex; align-items: center; }
+        .main-link-wrapper a { color: #fff; font-size: 15px; }
+        .main-link-wrapper a:hover { opacity: 0.8; text-decoration: underline; }
+
+        /* ==================== ГЛАВНАЯ СТРАНИЦА ==================== */
+        .hero { display: flex; align-items: center; justify-content: flex-start; gap: 0; padding: 60px 0 40px; flex-wrap: nowrap; }
+        .hero-photo { width: 520px; flex-shrink: 0; margin-right: 15px; }
+        .img-glavneysha { width: 100%; height: auto; object-fit: contain; }
+        .small-bubble { position: relative; flex-shrink: 0; margin-left: 15px; margin-top: 85px; }
+        .small-bubble .rect-bg { position: absolute; top: 8px; left: 8px; width: 100%; height: 100%; background: #428662; border-radius: 4px; z-index: 1; }
+        .small-bubble .rect-front { position: relative; z-index: 2; background: #E2EFE8; border-radius: 2px; padding: 10px 18px; font-family: Georgia, serif; font-size: 17px; color: #2d5a4b; text-align: center; line-height: 1.3; white-space: nowrap; }
+        .large-text-block { position: relative; display: inline-block; flex-shrink: 0; margin-left: 30px; margin-top: 50px; }
+        .text-shadow { position: absolute; top: 10px; left: 10px; width: 100%; height: 100%; background: #428662; border-radius: 14px; z-index: 1; }
+        .text-content { position: relative; z-index: 2; background: #E6F0EB; border-radius: 12px; padding: 32px 36px; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; color: #2D5A4B; text-align: center; line-height: 1.45; width: fit-content; }
+
+        .long-line { width: 1883px; max-width: 100%; height: 1px; background: #000; margin: 0 auto 30px; }
+        .short-line { width: 420px; max-width: 100%; height: 1px; background: #000; margin: 8px auto 30px; }
+        .banner { text-align: center; padding: 0 0 30px; }
+        .banner img { margin: 0 auto; }
+        .img-srednee { width: 100%; max-width: 1453px; height: auto; object-fit: contain; }
+
+        .bestsellers { padding: 0 0 60px; text-align: center; }
+        .bestsellers h2 { font-size: 22px; color: #2d5a4b; margin-bottom: 0; }
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; text-align: center; }
+        .product-card img { width: 100%; height: 140px; object-fit: contain; margin: 0 auto 10px; }
+        .product-card p { font-size: 14px; color: #2D5A4B; line-height: 1.4; margin: 0; }
+
+        .site-footer { background: #2d5a4b; color: #fff; padding: 30px 0; margin-top: 40px; }
+        .footer-inner { position: relative; display: flex; align-items: center; justify-content: space-between; }
+        .footer-left, .footer-right { flex: 1; }
+        .footer-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; }
+        .footer-center img { height: 28px; }
+        .footer-right { text-align: right; font-size: 13px; opacity: 0.8; }
+        .footer-left p { margin: 5px 0; font-size: 14px; }
+
+        /* Модальное окно */
+        .modal-toggle, .tab-toggle { position: absolute; opacity: 0; pointer-events: none; }
+        .modal-overlay {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: center; justify-content: center;
+        }
+        .modal-toggle:checked ~ .modal-overlay { display: flex; }
+
+        .modal-box {
+            background: #FAF7F0;
+            padding: 30px 40px 40px;
+            border-radius: 20px;
+            width: 440px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .modal-close {
+            position: absolute; top: 15px; right: 15px;
+            width: 26px; height: 26px;
+            border: 1px solid #2d5a4b; background: #E8F3EE;
+            color: #2d5a4b; font-size: 18px; line-height: 24px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .modal-tabs { display: flex; gap: 15px; margin-bottom: 25px; }
+        .tab-btn {
+            flex: 1; padding: 12px; text-align: center; cursor: pointer;
+            border-radius: 12px; font-size: 18px; font-family: 'Times New Roman', serif;
+            transition: all 0.2s;
+        }
+        .tab-btn.login-tab { background: #A7D5C6; color: #2d5a4b; }
+        .tab-btn.register-tab { background: #A7D5C6; color: #2d5a4b; }
+        .tab-toggle#tab-login:checked ~ .modal-overlay .tab-btn.login-tab { background: #2d5a4b; color: #fff; }
+        .tab-toggle#tab-register:checked ~ .modal-overlay .tab-btn.register-tab { background: #2d5a4b; color: #fff; }
+
+        .auth-form { display: none; text-align: left; }
+        .tab-toggle#tab-login:checked ~ .modal-overlay .form-login { display: block; }
+        .tab-toggle#tab-register:checked ~ .modal-overlay .form-register { display: block; }
+
+        .modal-title { font-family: 'Times New Roman', serif; font-size: 18px; color: #333; margin-bottom: 25px; line-height: 1.4; }
+        .field { margin-bottom: 20px; }
+        .field label { display: flex; align-items: center; gap: 8px; font-size: 16px; color: #333; margin-bottom: 8px; }
+        .field input { width: 100%; padding: 12px; background: #E8F3EE; border: 1px solid #2d5a4b; border-radius: 4px; font-size: 15px; }
+        .field input:focus { outline: none; background: #fff; }
+        .field-hint { font-size: 12px; color: #555; margin: 5px 0 10px; line-height: 1.4; }
+        .checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #333; margin-bottom: 20px; cursor: pointer; }
+        .submit-btn {
+            display: block; margin: 0 auto; width: 60%; padding: 14px;
+            background: #2d5a4b; color: #fff; border: none; border-radius: 12px;
+            font-size: 18px; cursor: pointer; font-family: 'Times New Roman', serif;
+        }
+        .submit-btn:hover { background: #1a3c32; }
+        .error-msg { color: #c62828; font-size: 14px; margin-bottom: 15px; text-align: center; }
+        .success-msg { color: #155724; background: #d4edda; padding: 8px; border-radius: 6px; font-size: 14px; margin-bottom: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="modal-open" class="modal-toggle">
+    <input type="radio" name="auth-tab" id="tab-login" checked class="tab-toggle">
+    <input type="radio" name="auth-tab" id="tab-register" class="tab-toggle">
+
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <nav class="nav-left">
+                <a href="/fuel">Топливо</a>
+                <a href="/shop">Магазин</a>
+                <a href="/actions">Акции</a>
+            </nav>
+            <div class="logo-center"><img src="/static/логотип.jpg" alt="Ленкойл"></div>
+            <nav class="nav-right">
+                <div class="main-link-wrapper"><a href="/">Главная</a></div>
+                {% if current_user.is_authenticated %}
+                    <!-- Если вошли: показываем кнопки выхода и профиля -->
+                    <a href="/logout" class="btn-header">Выход</a>
+                    <a href="/profile" class="btn-header">Личный кабинет</a>
+                {% else %}
+                    <!-- Если не вошли: показываем кнопки входа/регистрации -->
+                    <label for="modal-open" class="btn-header">Вход</label>
+                    <label for="modal-open" class="btn-header">Регистрация</label>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ КОНТЕНТ -->
+    <main class="container">
+        <section class="hero">
+            <div class="hero-photo"><img class="img-glavneysha" src="/static/главнейшая.png" alt="АЗС Ленкойл"></div>
+            <div class="small-bubble"><div class="rect-bg"></div><div class="rect-front">Ваш попутчик<br>с 1954 года!</div></div>
+            <div class="large-text-block"><div class="text-shadow"></div><div class="text-content">Уже 72 года «Ленкойл» обеспечивает Вас,<br>наши покупатели, качественным топливом.<br>Разнообразие и стоимость горючего можно<br>найти во вкладке "Топливо".</div></div>
+        </section>
+        <div class="long-line"></div>
+        <section class="banner"><img class="img-srednee" src="/static/среднее.png" alt="Баннер"></section>
+        <div class="long-line"></div>
+        <section class="bestsellers">
+            <h2>Хиты продаж</h2><div class="short-line"></div>
+            <div class="products-grid">
+                <div class="product-card"><img src="/static/масло.png" alt="Масло"><p>Моторное масло<br>Lenkoil ultra</p></div>
+                <div class="product-card"><img src="/static/жидкость.png" alt="Незамерзайка"><p>Незамерзающая жидкость<br>Lenkoil</p></div>
+                <div class="product-card"><img src="/static/зонт.png" alt="Зонт"><p>Фирменный зонт<br>Lenkoil</p></div>
+                <div class="product-card"><img src="/static/тряпки.png" alt="Тряпки"><p>Набор тряпок<br>Lenkoil</p></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left"><p>Контактная информация</p><p>+7 902 111 11 11 – горячая линия</p></div>
+            <div class="footer-center"><img src="/static/логотип.jpg" alt="Ленкойл"></div>
+            <div class="footer-right">Ленкойл, 2026</div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ВХОД И РЕГИСТРАЦИЯ -->
+    <div class="modal-overlay">
+        <div class="modal-box">
+            <label for="modal-open" class="modal-close">&times;</label>
+            <div class="modal-tabs">
+                <label for="tab-login" class="tab-btn login-tab">Вход</label>
+                <label for="tab-register" class="tab-btn register-tab">Регистрация</label>
+            </div>
+
+            <!-- Форма ВХОДА -->
+            <form class="auth-form form-login" action="/login" method="POST">
+                {{ login_form.hidden_tag() }}
+                <p class="modal-title">Заполните необходимые данные для <u>входа</u>.</p>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, msg in messages %}
+                            {% if category == 'error' %}<div class="error-msg">{{ msg }}</div>{% endif %}
+                            {% if category == 'success' %}<div class="success-msg">{{ msg }}</div>{% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <div class="field">
+                    <label>👤 Логин</label>
+                    <input type="text" name="login" required placeholder="Ваш логин">
+                </div>
+                <div class="field">
+                    <label>🔒 Пароль</label>
+                    <input type="password" name="password" required placeholder="Ваш пароль">
+                </div>
+                <label class="checkbox-label"><input type="checkbox" name="remember" checked> Запомнить</label>
+                <button type="submit" class="submit-btn">Войти</button>
+            </form>
+
+            <!-- Форма РЕГИСТРАЦИИ -->
+            <form class="auth-form form-register" action="/register" method="POST">
+                {{ register_form.hidden_tag() }}
+                <p class="modal-title">Заполните необходимые данные для <u>регистрации</u>.</p>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, msg in messages %}
+                            {% if category == 'error' %}<div class="error-msg">{{ msg }}</div>{% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <div class="field"><label>Фамилия</label><input type="text" name="surname" required placeholder="Только кириллица"></div>
+                <div class="field"><label>Имя</label><input type="text" name="name" required placeholder="Только кириллица"></div>
+                <div class="field"><label>Отчество (необязательно)</label><input type="text" name="patronymic" placeholder="Только кириллица"></div>
+                <div class="field">
+                    <label>👤 Логин</label>
+                    <input type="text" name="login" required placeholder="Только латиница (a-z, A-Z)">
+                </div>
+                <div class="field">
+                    <label>🔒 Пароль</label>
+                    <p class="field-hint">Пароль должен содержать<br>– более 8 символов;<br>– только латинские буквы и цифры;<br>– минимум 1 цифру</p>
+                    <input type="password" name="password" required>
+                </div>
+                <div class="field">
+                    <label>🔒 Повторите пароль</label>
+                    <input type="password" name="confirm_password" required>
+                </div>
+                <button type="submit" class="submit-btn">Регистрация</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

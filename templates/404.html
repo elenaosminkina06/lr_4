@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ленкойл - Страница не найдена</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #FAF7F0; color: #333; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; transition: 0.2s; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .site-header { background: #2d5a4b; color: #fff; padding: 15px 0; }
+        .header-inner { display: flex; align-items: center; width: 100%; }
+        .nav-left { flex: 1; display: flex; justify-content: flex-start; gap: 125px; font-size: 15px; }
+        .nav-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 25px; font-size: 15px; }
+        .logo-center { flex: 0 0 auto; margin: 0 auto; display: flex; align-items: center; }
+        .logo-center img { height: 28px; }
+        .nav-left a:hover, .nav-right a:hover { opacity: 0.8; text-decoration: underline; }
+
+        .btn-header { background-color: #A7D5C6; color: #000; padding: 8px 16px; border-radius: 20px; font-weight: 600; border: 2px solid #A7D5C6; }
+        .main-link-wrapper { margin-right: 80px; display: flex; align-items: center; }
+        .main-link-wrapper a { color: #fff; font-size: 15px; }
+
+        .site-footer { background: #2d5a4b; color: #fff; padding: 30px 0; margin-top: auto; }
+        .footer-inner { position: relative; display: flex; align-items: center; justify-content: space-between; }
+        .footer-left, .footer-right { flex: 1; }
+        .footer-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; }
+        .footer-center img { height: 28px; }
+        .footer-right { text-align: right; font-size: 13px; opacity: 0.8; }
+        .footer-left p { margin: 5px 0; font-size: 14px; }
+
+        /* Стили для страницы 404 */
+        .error-wrapper { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .error-code { font-size: 120px; font-weight: 700; color: #2d5a4b; line-height: 1; }
+        .error-title { font-size: 24px; color: #333; margin: 20px 0; font-family: Georgia, serif; }
+        .error-text { color: #666; font-size: 16px; margin-bottom: 30px; max-width: 400px; }
+        .btn-home { background: #2d5a4b; color: #fff; padding: 12px 30px; border-radius: 8px; font-weight: 600; border: 2px solid #2d5a4b; }
+        .btn-home:hover { background: #fff; color: #2d5a4b; }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <nav class="nav-left">
+                <a href="/fuel">Топливо</a>
+                <a href="/shop">Магазин</a>
+                <a href="/actions">Акции</a>
+            </nav>
+            <div class="logo-center"><img src="/static/логотип.jpg" alt="Ленкойл"></div>
+            <nav class="nav-right">
+                <div class="main-link-wrapper"><a href="/">Главная</a></div>
+                {% if current_user.is_authenticated %}
+                    <a href="/logout" class="btn-header">Выход</a>
+                    <a href="/profile" class="btn-header">Личный кабинет</a>
+                {% else %}
+                    <a href="/" class="btn-header">Вход</a>
+                    <a href="/" class="btn-header">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- КОНТЕНТ ОШИБКИ -->
+    <main class="container error-wrapper">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Страница не найдена</h1>
+        <p class="error-text">К сожалению, запрашиваемая вами страница не существует, удалена или адрес введён с ошибкой.</p>
+        <a href="/" class="btn-home">Вернуться на главную</a>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left"><p>Контактная информация</p><p>+7 902 111 11 11 – горячая линия</p></div>
+            <div class="footer-center"><img src="/static/логотип.jpg" alt="Ленкойл"></div>
+            <div class="footer-right">Ленкойл, 2026</div>
+        </div>
+    </footer>
+</body>
+</html>
